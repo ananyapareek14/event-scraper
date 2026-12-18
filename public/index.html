@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Scraper</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Event Scraper</h1>
+    <p>Finds events on a website, respects its robots.txt, and marks the ones you have not seen before.</p>
+  </header>
+  <main>
+    <form id="site-form" class="panel">
+      <label class="field wide">Website address
+        <input id="url" required placeholder="https://bangaloreinternationalcentre.org/">
+      </label>
+      <label class="field">City (optional)
+        <input id="city" placeholder="bangalore">
+      </label>
+      <button id="find">Find categories</button>
+    </form>
+
+    <form id="search-form" class="panel" hidden>
+      <input id="filter" class="wide" placeholder="Filter the categories" aria-label="Filter the categories">
+      <div id="categories" class="wide"></div>
+      <label class="field wide">Or type words, separated by commas
+        <input id="words" placeholder="pottery, jazz">
+      </label>
+      <label class="field">Page limit
+        <input id="pages" type="number" min="1" max="100" value="25">
+      </label>
+      <button id="search">Search events</button>
+    </form>
+
+    <button id="stop" type="button" hidden>Stop</button>
+    <p id="status" role="status"></p>
+    <details open>
+      <summary>Progress</summary>
+      <pre id="progress"></pre>
+    </details>
+    <label><input id="only-new" type="checkbox"> Show only new and updated events</label>
+    <section id="results"></section>
+  </main>
+</body>
+</html>
